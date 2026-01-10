@@ -68,7 +68,8 @@
       </div>
     </section>
     {% if config.extra.homepage_layout == 'about' %}
-      <section id="brief" class="prose">
+      {% set backlink_icon = load_data(path="static/icon/backlink.svg") %}
+      <section id="brief" class="prose" data-backlink-icon="{{ backlink_icon }}">
         {{ section.content | trim | safe }}
       </section>
     {% elif config.extra.homepage_layout == 'list' %}
