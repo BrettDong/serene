@@ -718,7 +718,7 @@ footer {
     color: var(--text-pale-color);
   }
 
-  @media (max-width: 374px) {
+  @media (max-width: 400px) {
     & {
       flex-direction: column;
       gap: 0;
