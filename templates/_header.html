@@ -20,7 +20,7 @@
           {% set should_fold = false %}
           {% if is_taxonomies_path and section.path == config.extra.blog_section_path %}
             {% set should_fold = false %}
-          {% elif not current_path is starting_with(section.path) %}
+          {% elif not current_path is starting_with(section.path ~ "/") %}
             {% set should_fold = true %}
           {% endif %}
           <a href="{{ section.path }}" {% if should_fold %}class="fold"{% endif %}>{{ section.name }}</a>
