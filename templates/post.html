@@ -70,10 +70,10 @@
     </nav>
     {% endif %}
     {% if config.extra.back_to_top %}
-    <button id="back-to-top" aria-label="back to top">
+    <a id="back-to-top" href="#" aria-label="back to top">
       {% set icon = load_data(path="static/icon/arrow-up.svg") %}
       {{ icon | safe }}
-    </button>
+    </a>
     {% endif %}
   </aside>
   <main>
@@ -144,7 +144,10 @@
 {% endblock content %}
 
 {% block script %}
+<script src="/js/theme.js"></script>
 <script src="/js/lightense.min.js"></script>
+<script src="/js/prose.js"></script>
+<script src="/js/post.js"></script>
 {% if page.extra.mermaid %}
 <script type="module">
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';

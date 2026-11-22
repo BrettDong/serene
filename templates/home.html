@@ -65,11 +65,7 @@
           {{ icon | safe }}
         </a>
         {% endfor %}
-        {% set moon_icon = load_data(path="static/icon/moon.svg") %}
-        {% set sun_icon = load_data(path="static/icon/sun.svg") %}
-        <button id="theme-toggle" aria-label="theme switch" data-moon-icon="{{ moon_icon }}" data-sun-icon="{{ sun_icon }}">
-          {{ moon_icon | safe }}
-        </button>
+        {% include "_theme_toggle.html" %}
       </div>
     </section>
     {% if config.extra.homepage_layout == 'about' %}
@@ -112,7 +108,9 @@
 {% endblock content %}
 
 {% block script %}
+<script src="/js/theme.js"></script>
 <script src="/js/lightense.min.js"></script>
+<script src="/js/prose.js"></script>
 {% if section.extra.mermaid %}
 <script type="module">
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';

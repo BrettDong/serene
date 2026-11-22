@@ -647,8 +647,30 @@ header {
     
     .fold {
       display: none;
-      &.shown {
-        display: initial;
+    }
+
+    #nav-fold:checked ~ .fold {
+      display: initial;
+    }
+
+    #nav-fold {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    #nav-fold:focus-visible + .separator {
+      outline: var(--primary-color) solid 3px;
+    }
+
+    // Preserve the previous behaviour: the nav stays folded on small screens.
+    @media (max-width: 767px) {
+      #nav-fold:checked ~ .fold {
+        display: none;
       }
     }
   }
@@ -660,7 +682,8 @@ header {
     padding-top: 1.5px;
 
     a,
-    button {
+    button,
+    .toc-toggle-label {
       width: 24px;
       height: 24px;
       border: none;
@@ -676,20 +699,74 @@ header {
         }
       }
     }
-  }
 
-  #toc-toggle {
-    display: none;
+    #toc-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .toc-toggle-label {
+      display: none;
+    }
+
+    #toc-toggle:focus-visible + .toc-toggle-label {
+      outline: var(--primary-color) solid 3px;
+    }
 
     @media (max-width: 1024px) {
-      & {
+      .toc-toggle-label {
         display: inline-block;
-
-        &.active {
-          color: var(--primary-color);
-        }
       }
     }
+
+    @media (min-width: 1025px) {
+      #toc-toggle {
+        display: none;
+      }
+    }
+  }
+}
+
+#theme-toggle {
+  .moon {
+    display: block;
+  }
+  .sun {
+    display: none;
+  }
+  svg {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] #theme-toggle {
+  .moon {
+    display: none;
+  }
+  .sun {
+    display: block;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) #theme-toggle {
+    .moon {
+      display: none;
+    }
+    .sun {
+      display: block;
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  body:has(#toc-toggle:checked) .toc-toggle-label {
+    color: var(--primary-color);
   }
 }
 
@@ -899,6 +976,7 @@ body.post {
     
     #back-to-top {
       z-index: 99;
+      display: block;
       height: 28px;
       padding: 0;
       position: fixed;
@@ -907,16 +985,17 @@ body.post {
       color: var(--text-pale-color);
       background: transparent;
       border: none;
+      text-decoration: none;
       cursor: pointer;
+      overflow: visible;
+
+      &::before {
+        content: none;
+      }
+
       svg {
         width: 28px;
         height: 28px;
-      }
-      transform: translateY(-5px) scale(0);
-      transition: transform 0.2s;
-      
-      &.shown {
-        transform: translateY(0px) scale(1);
       }
 
       &:hover {
@@ -930,10 +1009,6 @@ body.post {
       position: fixed;
       z-index: 9;
       right: -100%;
-
-      &.shown {
-        right: 0;
-      }
 
       top: 45px;
       margin-top: 0;
@@ -953,6 +1028,10 @@ body.post {
       #back-to-top {
         display: none;
       }
+    }
+
+    &:has(#toc-toggle:checked) aside {
+      right: 0;
     }
 
     @supports (-webkit-backdrop-filter: none) or (backdrop-filter: none) {

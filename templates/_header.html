@@ -3,7 +3,8 @@
     <nav>
       <a href="/">{{ config.extra.header }}</a>
       {% if config.extra.sections | length > 1 %}
-        <button id="toggler" class="separator" aria-label="toggle expand">{{ config.extra.nav_separator }}</button>
+        <input type="checkbox" id="nav-fold" aria-label="toggle navigation">
+        <label for="nav-fold" class="separator" aria-hidden="true">{{ config.extra.nav_separator }}</label>
       {% else %}
         <span class="separator">{{ config.extra.nav_separator }}</span>
       {% endif %}
@@ -48,11 +49,7 @@
       {% endif %}
       {% endif %}
 
-      {% set moon_icon = load_data(path="static/icon/moon.svg") %}
-      {% set sun_icon = load_data(path="static/icon/sun.svg") %}
-      <button id="theme-toggle" aria-label="theme switch" data-moon-icon="{{ moon_icon }}" data-sun-icon="{{ sun_icon }}">
-        {{ moon_icon | safe }}
-      </button>
+      {% include "_theme_toggle.html" %}
 
       {% if blog_section_path is defined and section.path is starting_with(pat=blog_section_path) %}
       {% set toc_icon = load_data(path="static/icon/toc.svg") %}
@@ -61,9 +58,10 @@
         {% if page.extra.toc is defined %}{% set show_toc = page.extra.toc %}{% else %}{% set show_toc = config.extra.toc %}{% endif %}
       {% endif %}
       {% if show_toc and page is defined %}
-      <button id="toc-toggle" aria-label="table of content">
+      <input type="checkbox" id="toc-toggle" aria-label="table of contents">
+      <label for="toc-toggle" class="toc-toggle-label" aria-hidden="true">
         {{ toc_icon | safe }}
-      </button>
+      </label>
       {% endif %}
       {% endif %}
     </div>
