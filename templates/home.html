@@ -78,7 +78,7 @@
         {{ section.content | trim | safe }}
       </section>
     {% elif config.extra.homepage_layout == 'list' %}
-      {% set blog_section_path = config.extra.blog_section_path | trim_start_matches(pat="/") %}
+      {% set blog_section_path = config.extra.blog_section_path | trim_start(pat="/") %}
       {% set section_md_path = blog_section_path ~ "/_index.md" %}
       {% set blog_section = get_section(path=section_md_path) %}
       <section class="layout-list">
