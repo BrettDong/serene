@@ -1,0 +1,3 @@
+{% component tip(header: string = "") -%}
+<blockquote class="callout tip"><div class="icon">{% set icon = load_data(path="static/icon/tip.svg") %}{{ icon | safe }}</div><div class="content">{% if header %}<p><strong>{{ header }}</strong></p>{% endif %}{{ body | markdown | trim | safe }}</div></blockquote>
+{%- endcomponent tip %}
