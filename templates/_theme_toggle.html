@@ -1,0 +1,6 @@
+{% set moon_icon = load_data(path="static/icon/moon.svg") %}
+{% set sun_icon = load_data(path="static/icon/sun.svg") %}
+<button id="theme-toggle" aria-label="theme switch">
+  <span class="moon">{{ moon_icon | safe }}</span>
+  <span class="sun">{{ sun_icon | safe }}</span>
+</button>
