@@ -145,9 +145,21 @@
 
 {% block script %}
 <script src="/js/theme.js"></script>
+{% set allow_copy = page.extra.copy | default(value=config.extra.copy) %}
+{% set has_pre = page.content | split(pat="<pre") | length > 1 %}
+{% set has_img = page.content | split(pat="<img") | length > 1 %}
+{% set has_footnotes = page.content | split(pat="footnote-definition") | length > 1 %}
+{% if has_img %}
 <script src="/js/lightense.min.js"></script>
+{% endif %}
+{% if (allow_copy and has_pre) or has_img or has_footnotes %}
 <script src="/js/prose.js"></script>
+{% endif %}
+{% set show_toc = page.extra.toc | default(value=config.extra.toc) %}
+{% set show_outdate = page.extra.outdate_alert | default(value=config.extra.outdate_alert) %}
+{% if show_toc or show_outdate %}
 <script src="/js/post.js"></script>
+{% endif %}
 {% if page.extra.mermaid %}
 <script type="module">
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
