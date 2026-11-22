@@ -1,5 +1,6 @@
 function enableThemeToggle() {
   const themeToggle = document.querySelector('#theme-toggle');
+  if (!themeToggle) return;
   const hlLink = document.querySelector('link#hl');
   const preferDark = window.matchMedia("(prefers-color-scheme: dark)");
   function toggleTheme(theme) {
@@ -20,8 +21,13 @@ function enableThemeToggle() {
     window.removeEventListener('message', initGiscusTheme);
   }
   window.addEventListener('message', initGiscusTheme);
-  themeToggle.addEventListener('click', () => toggleTheme(sessionStorage.getItem("theme") == "dark" ? "light" : "dark"));
-  preferDark.addEventListener("change", e => toggleTheme(e.matches ? "dark" : "light"));
+  themeToggle.addEventListener('click', () => {
+    sessionStorage.setItem("theme-manual", "true");
+    toggleTheme(sessionStorage.getItem("theme") == "dark" ? "light" : "dark");
+  });
+  preferDark.addEventListener("change", e => {
+    if (sessionStorage.getItem("theme-manual") != "true") toggleTheme(e.matches ? "dark" : "light");
+  });
   if (!sessionStorage.getItem("theme") && preferDark.matches) toggleTheme("dark");
   if (sessionStorage.getItem("theme") == "dark") toggleTheme("dark");
 }
@@ -43,10 +49,13 @@ function enableOutdateAlert() {
   if (!alert) return;
   const publish = document.querySelector('#publish');
   const updated = document.querySelector('#updated');
-  const updateDate = new Date(updated ? updated.textContent : publish.textContent);
+  if (!publish) return;
+  const dateText = (updated || publish).textContent;
+  const updateDate = new Date(dateText);
+  if (Number.isNaN(updateDate.getTime())) return;
   const intervalDays = Math.floor((Date.now() - updateDate.getTime()) / (24 * 60 * 60 * 1000));
-  const alertDays = parseInt(alert.dataset.days);
-  if (intervalDays >= alertDays) {
+  const alertDays = parseInt(alert.dataset.days, 10);
+  if (!Number.isNaN(alertDays) && intervalDays >= alertDays) {
     const msg = alert.dataset.alertTextBefore + intervalDays + alert.dataset.alertTextAfter;
     alert.querySelector('.content').textContent = msg;
     alert.classList.remove('hidden');
@@ -73,7 +82,7 @@ function enableTocIndicate() {
   const observer = new IntersectionObserver((entries) => entries.forEach(entry => {
     if (entry.isIntersecting) {
       const target = tocMap.get(entry.target);
-      if (target == actived) return;
+      if (!target || target == actived) return;
       if (actived) actived.classList.remove('active');
       target.classList.add('active');
       actived = target;
@@ -96,7 +105,8 @@ function addCopyBtns() {
     btn.ariaLabel = 'copy';
     btn.innerHTML = copyIcon;
     const copy = () => {
-      navigator.clipboard.writeText(block.textContent).then(() => {
+      const code = block.querySelector('code');
+      navigator.clipboard.writeText(code ? code.textContent : block.textContent).then(() => {
         btn.innerHTML = checkIcon;
         btn.classList.add('copied');
         btn.removeEventListener('click', copy);
@@ -140,9 +150,13 @@ function addFootnoteBacklink() {
     backlink.className = 'backlink';
     backlink.ariaLabel = 'backlink';
     backlink.innerHTML = backlinkIcon;
-    backlink.addEventListener('click', () => window.scrollTo({
-      top: document.querySelector(`.footnote-reference a[href="#${footnote.id}"]`).getBoundingClientRect().top + window.scrollY - 50,
-    }));
+    backlink.addEventListener('click', () => {
+      const reference = document.querySelector(`.footnote-reference a[href="#${footnote.id}"]`);
+      if (!reference) return;
+      window.scrollTo({
+        top: reference.getBoundingClientRect().top + window.scrollY - 50,
+      });
+    });
     footnote.appendChild(backlink);
   });
 }
